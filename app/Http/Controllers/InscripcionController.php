@@ -2,20 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\InscripcionRequest;
 use Illuminate\Http\Request;
 use App\Models\Inscripcion;
 use App\Models\Actividad;
 use App\Models\Alumno;
-use App\Http\Requests\InscripcionRequest;
-use App\Http\Requests\StoreInscripcionRequest;
 
 class InscripcionController extends Controller
 {
     
     public function index()
     {
-        $inscripcion = Inscripcion::with('alumno','actividad')->paginate(12);
-        return view('inscripcion.index', compact('inscripcion'));
+        $inscripciones = Inscripcion::with('alumno','actividad')->paginate(12);
+        return view('inscripciones.index', compact('inscripciones'));
     }
 
    
@@ -23,11 +22,11 @@ class InscripcionController extends Controller
     {
         $alumnos = Alumno::all();
         $actividades = Actividad::all();
-        return view('inscripcion.create', compact('alumnos','actividades'));
+        return view('inscripciones.create', compact('alumnos','actividades'));
     }
 
 
-    public function store(StoreInscripcionRequest $request)
+    public function store(InscripcionRequest $request)
     {
         $existe = Inscripcion::where('alumno_id', $request->alumno_id)
                             ->where('actividad_id', $request->actividad_id)
@@ -37,14 +36,14 @@ class InscripcionController extends Controller
         }
 
         Inscripcion::create($request->all());
-        return redirect()->route('inscripcion.index')
+        return redirect()->route('inscripciones.index')
                         ->with('success', 'Inscripción creada con éxito!');
     }
 
    
     public function show(Inscripcion $inscripcion)
     {
-        return view('inscripcion.show', compact('inscripcion'));
+        return view('inscripciones.show', compact('inscripcion'));
     }
 
 
@@ -52,11 +51,11 @@ class InscripcionController extends Controller
     {
         $alumnos = Alumno::all();
         $actividades = Actividad::all();
-        return view('inscripcion.edit', compact('alumnos', 'actividades'));
+        return view('inscripciones.edit', compact('alumnos', 'actividades'));
     }
 
 
-    public function update(StoreInscripcionRequest $request,Inscripcion $inscripcion)
+    public function update(InscripcionRequest $request,Inscripcion $inscripcion)
     {
         $existe = Inscripcion::where('alumno_id', $request->alumno_id)
                             ->where('actividad_id', $request->actividad_id)

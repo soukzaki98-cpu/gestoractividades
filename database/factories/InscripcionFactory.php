@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Actividad;
 use App\Models\Alumno;
+use App\Models\Inscripcion;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,11 +19,20 @@ class InscripcionFactory extends Factory
      */
     public function definition(): array
     {
-          return [
-            'actividad_id' => Actividad::inRandomOrder()->first()->id ?? Actividad::factory(),
-            'alumno_id' => Alumno::inRandomOrder()->first()->id ?? Alumno::factory(),
-            'estado' => $this->faker->randomElement(['pendiente', 'aceptada', 'cancelada']),
-        ];
+       $actividad = Actividad::inRandomOrder()->first();
+$alumno = Alumno::inRandomOrder()->first();
+
+while (Inscripcion::where('actividad_id', $actividad->id)->where('alumno_id', $alumno->id)->exists()) {
+    $actividad = Actividad::inRandomOrder()->first();
+    $alumno = Alumno::inRandomOrder()->first();
+}
+
+return [
+    'actividad_id' => $actividad->id,
+    'alumno_id' => $alumno->id,
+    'estado' => $this->faker->randomElement(['pendiente', 'aceptada', 'cancelada']),
+];
+
 
     }
 }

@@ -10,6 +10,8 @@
         <h1 class="mb-4">🎓 Gestor de Actividades Escolares</h1>
         <p>Bienvenido a tu aplicación Laravel.</p>
         <a href="{{ route('actividades.index') }}" class="btn btn-primary mt-3">Ver Actividades</a>
+        <a href="{{ route('inscripcion.index') }}" class="btn btn-primary mt-3">Ver Inscripcion</a>
+        <a href="{{ route('alumnos.index') }}" class="btn btn-primary mt-3">Ver alumnos</a>
     </div>
 </body>
 </html>

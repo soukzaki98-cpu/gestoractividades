@@ -5,7 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') - Gestion Escolar </title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
+<style>
+    #volver_b{
+            position: fixed;
+    right: 10px;
+    top: 8px;
+    background-color: #ffbec9;
+    padding: 10px 33px;
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    }
+</style>
 </head>
 <body class="d-flex flex-column min-vh-100">
 <header> <nav class="navbar navbar-expand-lg navbar-dark bg-primary-shadow-sm">
@@ -20,8 +32,10 @@
         </nav>
 </header>   
 <main class="flex-fill">
-       @yield('content')
+       @yield( 'content')
+        <a id="volver_b" href="{{ route("home") }}">Volver</a>
     </main>
     
+   
 </body>
 </html>
